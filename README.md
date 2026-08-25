@@ -142,10 +142,34 @@ py -m unittest discover -s tests -v
 
 ## C++ vs Python
 
-The Python implementation intentionally keeps the functional DPI pipeline while simplifying the original multi-threaded load-balancer/fast-path architecture. The simplification is an implementation choice, not a loss of the core packet-analysis and filtering workflow.
+The Python implementation intentionally does not reproduce the original C++ Load Balancer / Fast Path thread architecture. This is an implementation simplification while retaining the core DPI analysis, classification, connection tracking, rule evaluation, and filtered-PCAP workflow.
 
-See `convert_notes.md` for the component mapping.
+### Conversion mapping
 
+| Original C++ component | Python component |
+| --- | --- |
+| pcap_reader.h/.cpp | packet_analyzer/pcap.py |
+| packet_parser.h/.cpp | packet_analyzer/parser.py |
+| sni_extractor.h/.cpp | packet_analyzer/extractors.py |
+| 	ypes.h/.cpp | packet_analyzer/types.py |
+| Application classification in 	ypes.cpp | packet_analyzer/classification.py |
+| Rule management | packet_analyzer/rules.py |
+| Connection tracking | packet_analyzer/tracker.py |
+| DPI engine | packet_analyzer/dpi.py |
+| C++ main_working.cpp / dpi_mt.cpp | main.py |
+| C++ filtered PCAP output | Python filtered PCAP output |
+
+### Important difference
+
+The Python implementation is designed primarily for **offline PCAP analysis**.
+
+It reads an existing .pcap file, analyzes the packets, applies the configured rules, and writes a filtered .pcap file.
+
+It does **not** automatically intercept or block live network traffic.
+
+Live traffic interception/blocking would require additional OS-specific packet-capture and firewall integration and is outside the current implementation.
+
+See convert_notes.md for additional details about the conversion.
 ## Security / scope note
 
 This project analyzes packet captures and produces filtered PCAP files. It does not automatically intercept or modify live network traffic. Live capture/blocking would require OS-specific packet-capture and firewall integration.
