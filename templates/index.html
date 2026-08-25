@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}PacketScope — PCAP Analyzer{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><div class="eyebrow">DEEP PACKET INSPECTION</div><h1>See what’s inside<br><span>your PCAP.</span></h1><p>Upload a capture, detect applications and domains, inspect traffic, and generate a filtered PCAP — all from your browser.</p></div>
+  <div class="hero-card"><div class="hero-icon">◉</div><b>Fast local-style analysis</b><small>Ethernet · IPv4 · TCP · UDP · TLS SNI · DNS · HTTP</small></div>
+</section>
+<form method="post" enctype="multipart/form-data" class="panel">
+  <div class="section-head"><div><h2>Analyze capture</h2><p>Supported: <b>.pcap</b> and <b>.cap</b> · Maximum 50 MB</p></div></div>
+  <label class="dropzone" for="pcap_file"><div class="upload-icon">↑</div><strong id="file-label">Choose a PCAP file</strong><span>or drag and drop it here</span><input id="pcap_file" name="pcap_file" type="file" accept=".pcap,.cap" required onchange="document.getElementById('file-label').textContent=this.files[0]?.name||'Choose a PCAP file'"></label>
+  <div class="rules"><h3>Optional blocking rules</h3><p>Enter one rule per box. Leave blank for analysis only.</p>
+    <div class="grid4">
+      <label>Domains<textarea name="block_domain" placeholder="*.youtube.com&#10;example.com"></textarea></label>
+      <label>Applications<textarea name="block_app" placeholder="YouTube&#10;Facebook"></textarea></label>
+      <label>IP addresses<textarea name="block_ip" placeholder="192.168.1.100"></textarea></label>
+      <label>Ports<textarea name="block_port" placeholder="443&#10;80"></textarea></label>
+    </div>
+  </div>
+  <button class="primary" type="submit">Analyze PCAP <span>→</span></button>
+</form>
+<section class="features"><div><b>🔎 SNI & Host detection</b><span>Extract TLS SNI, HTTP Host and DNS queries.</span></div><div><b>📊 Traffic intelligence</b><span>Application and connection statistics at a glance.</span></div><div><b>🛡️ Smart blocking</b><span>Filter by domain, app, IP or port.</span></div></section>
+<script>
+const dz=document.querySelector('.dropzone'); const input=document.querySelector('#pcap_file');
+['dragenter','dragover'].forEach(e=>dz.addEventListener(e,x=>{x.preventDefault();dz.classList.add('drag')}));
+['dragleave','drop'].forEach(e=>dz.addEventListener(e,x=>{x.preventDefault();dz.classList.remove('drag')}));
+dz.addEventListener('drop',e=>{if(e.dataTransfer.files.length){input.files=e.dataTransfer.files;document.getElementById('file-label').textContent=e.dataTransfer.files[0].name;}});
+</script>
+{% endblock %}

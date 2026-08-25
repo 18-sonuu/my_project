@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.pcap
+!test_dpi.pcap
+output.pcap
+blocked.pcap
+.vscode/
+.idea/

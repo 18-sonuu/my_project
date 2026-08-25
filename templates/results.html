@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Analysis — {{ filename }}{% endblock %}
+{% block content %}
+<div class="results-top"><div><div class="eyebrow">ANALYSIS COMPLETE</div><h1>{{ filename }}</h1><p>Packet inspection and DPI classification results</p></div><a class="ghost" href="/">← Analyze another</a></div>
+<section class="stats-grid">
+{% for label,key in [('Packets','total_packets'),('TCP','tcp_packets'),('UDP','udp_packets'),('SNI extractions','sni_extractions'),('Classifications','classification_hits'),('Dropped','dropped_packets')] %}<div class="stat"><span>{{ label }}</span><strong>{{ stats[key] }}</strong></div>{% endfor %}
+</section>
+<section class="two-col">
+<div class="panel"><div class="section-head"><div><h2>Traffic overview</h2><p>Forwarded vs dropped packets</p></div><div class="rate">{{ stats.drop_rate }}% drop rate</div></div><div class="bar"><span style="width:{{ 100-stats.drop_rate }}%"></span></div><div class="legend"><span>Forwarded <b>{{ stats.forwarded_packets }}</b></span><span>Dropped <b>{{ stats.dropped_packets }}</b></span></div></div>
+<div class="panel"><div class="section-head"><div><h2>Connections</h2><p>Five-tuple connection tracking</p></div></div><div class="mini-grid"><div><span>Seen</span><b>{{ conn_stats.total_connections_seen }}</b></div><div><span>Classified</span><b>{{ conn_stats.classified_connections }}</b></div><div><span>Blocked</span><b>{{ conn_stats.blocked_connections }}</b></div><div><span>Active</span><b>{{ conn_stats.active_connections }}</b></div></div></div>
+</section>
+<section class="two-col">
+<div class="panel"><div class="section-head"><div><h2>Applications</h2><p>Detected connections</p></div></div><div class="list">{% for name,count in applications %}<div><span>{{ name }}</span><b>{{ count }}</b></div>{% endfor %}</div></div>
+<div class="panel"><div class="section-head"><div><h2>Top domains</h2><p>Extracted from SNI / HTTP</p></div></div><div class="list">{% for name,count in domains %}<div><span>{{ name }}</span><b>{{ count }}</b></div>{% else %}<div><span>No domains extracted</span></div>{% endfor %}</div></div>
+</section>
+{% if blocked %}<section class="panel blocked"><div class="section-head"><div><h2>Blocked connections</h2><p>Connections affected by your rules</p></div></div>{% for item in blocked %}<div class="blocked-row"><span>{{ item.app }}</span><code>{{ item.domain }}</code></div>{% endfor %}</section>{% endif %}
+<div class="actions"><a class="primary" href="{{ url_for('download', path=output_path, name=download_name) }}">Download filtered PCAP ↓</a><a class="ghost" href="/">Analyze another file</a></div>
+{% endblock %}
