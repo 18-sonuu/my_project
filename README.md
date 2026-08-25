@@ -1,7 +1,5 @@
 # Packet Analyzer — Pure Python DPI Engine
 
-A pure-Python reimplementation of the original C++ `Packet_analyzer` project.
-
 The project reads classic Ethernet PCAP files, parses IPv4/TCP/UDP traffic, extracts TLS SNI / HTTP Host / DNS query information, classifies applications, tracks connections, and writes a filtered PCAP according to blocking rules.
 
 ## Features
